@@ -42,10 +42,10 @@ export const StackedImageCarousel = ({ content, isDarkMode = false }: StackedIma
             <img
               src={content[0].image || "https://hutechsolutions.com/wp-content/uploads/2024/08/hutech-logo-1.svg"}
               alt={content[0].title}
-              className="w-full h-24 object-cover bg-gray-100"
+              className="w-full h-16 object-cover bg-gray-100"
             />
-            <div className="p-2 bg-transparent">
-              <h5 className={`font-medium text-xs hover:text-blue-600 cursor-pointer line-clamp-2 text-center ${isDarkMode ? "text-white" : "text-gray-800"}`}>
+            <div className="p-1 bg-transparent">
+              <h5 className={`font-medium text-xs hover:text-blue-600 cursor-pointer line-clamp-2 text-center ${isDarkMode ? "text-white" : "text-gray-800"}`} style={{ fontSize: '10px' }}>
                 {content[0].title}
               </h5>
             </div>
@@ -59,7 +59,7 @@ export const StackedImageCarousel = ({ content, isDarkMode = false }: StackedIma
     <div className="mt-4 flex justify-center">
       <div className="relative w-full max-w-md">
         {/* Carousel container with centered layout */}
-        <div className="relative h-32 flex items-center justify-center perspective-1000">
+        <div className="relative h-24 flex items-center justify-center perspective-1000">
           {content.map((item, index) => {
             const isActive = index === currentIndex;
             const isPrev = index === (currentIndex - 1 + content.length) % content.length;
@@ -102,9 +102,9 @@ export const StackedImageCarousel = ({ content, isDarkMode = false }: StackedIma
                   zIndex: zIndexValue,
                   left: '50%',
                   top: '50%',
-                  marginLeft: '-80px',
-                  marginTop: '-40px',
-                  width: '160px',
+                  marginLeft: '-60px',
+                  marginTop: '-30px',
+                  width: '120px',
                 }}
                 onClick={() => handleImageClick(index)}
               >
@@ -118,10 +118,10 @@ export const StackedImageCarousel = ({ content, isDarkMode = false }: StackedIma
                   <img
                     src={item.image || "https://hutechsolutions.com/wp-content/uploads/2024/08/hutech-logo-1.svg"}
                     alt={item.title}
-                    className="w-full h-20 object-cover bg-gray-100"
+                    className="w-full h-14 object-cover bg-gray-100"
                   />
-                  <div className="p-2 bg-white/90 backdrop-blur-sm">
-                    <h5 className={`font-medium text-xs hover:text-blue-600 cursor-pointer line-clamp-1 text-center ${isDarkMode ? "text-gray-800" : "text-gray-800"}`}>
+                  <div className="p-1 bg-white/90 backdrop-blur-sm">
+                    <h5 className={`font-medium text-xs hover:text-blue-600 cursor-pointer line-clamp-1 text-center ${isDarkMode ? "text-gray-800" : "text-gray-800"}`} style={{ fontSize: '10px' }}>
                       {item.title}
                     </h5>
                   </div>

@@ -1298,7 +1298,7 @@ export default function Index() {
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <div
-                className={`${message.type === "user" ? "max-w-xs ml-auto" : "max-w-3xl mr-auto"} ${message.type === "user" ? "bg-gray-200 text-gray-800 rounded-2xl rounded-br-md p-4" : "bg-transparent text-gray-900 p-2"}`}
+                className={`${message.type === "user" ? "max-w-xs ml-auto" : "max-w-full mr-auto"} ${message.type === "user" ? "bg-gray-200 text-gray-800 rounded-2xl rounded-br-md p-4" : "bg-transparent text-gray-900 p-2"}`}
               >
                 {message.type === "user" ? (
                   <p className="text-sm">{message.content}</p>
@@ -1332,11 +1332,11 @@ export default function Index() {
             {formatted.images.length > 0 && (
               <div className="mt-4 space-y-3">
                 {formatted.images.map((imgUrl, idx) => (
-                  <div key={idx} className="relative">
+                  <div key={idx} className="relative max-w-2xl">
                     <img
                       src={imgUrl}
                       alt={`Answer image ${idx + 1}`}
-                      className="w-full max-w-lg h-64 object-cover rounded-lg border border-gray-200 shadow-sm"
+                      className="w-full h-48 object-cover rounded-lg border border-gray-200 shadow-sm"
                     />
                     <div className="absolute inset-0 bg-black bg-opacity-10 rounded-lg pointer-events-none"></div>
                   </div>

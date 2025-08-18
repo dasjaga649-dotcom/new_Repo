@@ -1978,9 +1978,9 @@ export default function Index() {
 
       {/* Sticky Input Bar */}
       <div
-        className={`${darkMode ? "bg-gray-800 border-gray-700" : "bg-white border-gray-200"} border-t px-4 py-3 flex-shrink-0 fixed bottom-0 left-0 right-0 z-50 backdrop-blur-sm bg-opacity-95`}
+        className={`${darkMode ? "bg-gray-800 border-gray-700" : "bg-white border-gray-200"} border-t px-4 py-3 flex-shrink-0 fixed bottom-0 left-0 right-0 z-50 backdrop-blur-sm bg-opacity-95 shadow-lg`}
       >
-        <div className="max-w-3xl mx-auto relative">
+        <div className="max-w-4xl mx-auto relative">
           {/* File Upload Inputs (Hidden) */}
           <input
             ref={fileInputRef}
@@ -2016,7 +2016,7 @@ export default function Index() {
           )}
 
           <div
-            className={`flex items-center gap-3 ${darkMode ? "bg-gray-700" : "bg-gray-50"} rounded-full p-3 transition-all duration-300 border ${darkMode ? "border-gray-600" : "border-gray-200"} shadow-sm ${isLoading ? "bg-gradient-to-r from-blue-50 via-purple-50 to-pink-50 border-blue-300 shadow-lg scale-105" : `${darkMode ? "hover:bg-gray-600 hover:border-gray-500" : "hover:bg-white hover:border-gray-300"} hover:shadow-md`}`}
+            className={`flex items-center gap-3 ${darkMode ? "bg-gray-700" : "bg-gray-50"} rounded-full p-3 transition-all duration-500 border ${darkMode ? "border-gray-600" : "border-gray-200"} shadow-sm ${isLoading ? "bg-gradient-to-r from-blue-50 via-purple-50 to-pink-50 border-blue-300 shadow-2xl scale-105 animate-pulse" : `${darkMode ? "hover:bg-gray-600 hover:border-gray-500" : "hover:bg-white hover:border-gray-300"} hover:shadow-lg`} transform-gpu`}
           >
             {/* Left side - Voice only */}
             <div className="flex items-center gap-2">
@@ -2034,16 +2034,26 @@ export default function Index() {
               </button>
             </div>
 
-            {/* Input field */}
-            <input
-              type="text"
-              value={inputValue}
-              onChange={(e) => setInputValue(e.target.value)}
-              onKeyPress={(e) => e.key === "Enter" && handleInputSubmit()}
-              placeholder={isRecording ? "Listening..." : "How can I help?"}
-              disabled={isLoading || isRecording}
-              className={`flex-1 bg-transparent outline-none ${darkMode ? "text-white placeholder-gray-400" : "text-gray-800 placeholder-gray-500"} disabled:opacity-50`}
-            />
+            {/* Input field with enhanced styling */}
+            <div className="flex-1 relative">
+              {isLoading && (
+                <div className="absolute inset-0 flex items-center">
+                  <div className="flex items-center gap-2 text-blue-600">
+                    <Sparkles size={16} className="animate-spin" />
+                    <span className="text-sm animate-pulse">AI is thinking...</span>
+                  </div>
+                </div>
+              )}
+              <input
+                type="text"
+                value={inputValue}
+                onChange={(e) => setInputValue(e.target.value)}
+                onKeyPress={(e) => e.key === "Enter" && handleInputSubmit()}
+                placeholder={isRecording ? "🎤 Listening..." : isLoading ? "" : "✨ Ask me anything..."}
+                disabled={isLoading || isRecording}
+                className={`w-full bg-transparent outline-none transition-all duration-300 ${isLoading ? "opacity-50" : "opacity-100"} ${darkMode ? "text-white placeholder-gray-400" : "text-gray-800 placeholder-gray-500"} disabled:opacity-50`}
+              />
+            </div>
 
             {/* Right side controls */}
             <div className="flex items-center gap-2">
@@ -2099,20 +2109,23 @@ export default function Index() {
                 </svg>
               </button>
 
-              {/* Send button */}
+              {/* Send button with enhanced animation */}
               <button
                 onClick={handleInputSubmit}
                 disabled={isLoading || !inputValue.trim() || isRecording}
                 className={`p-2 rounded-full transition-all duration-300 transform ${
                   isLoading || isRecording
-                    ? "bg-gray-400 cursor-not-allowed"
-                    : "bg-blue-600 hover:bg-blue-700 hover:scale-105 active:scale-95"
-                } text-white disabled:opacity-50 disabled:hover:scale-100`}
+                    ? "bg-gradient-to-r from-gray-400 to-gray-500 cursor-not-allowed"
+                    : "bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 hover:scale-110 active:scale-95 hover:shadow-lg"
+                } text-white disabled:opacity-50 disabled:hover:scale-100 shadow-md`}
               >
                 {isLoading ? (
-                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                  <div className="w-4 h-4 relative">
+                    <div className="absolute inset-0 border-2 border-white/30 rounded-full"></div>
+                    <div className="absolute inset-0 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                  </div>
                 ) : (
-                  <Send size={16} />
+                  <Send size={16} className="transform transition-transform duration-200" />
                 )}
               </button>
             </div>

@@ -1032,11 +1032,11 @@ export default function Index() {
     if (images.length === 0) return null;
     if (images.length === 1) {
       return (
-        <div className="mt-4">
+        <div className="mt-4 max-w-2xl">
           <img
             src={images[0]}
             alt="Response image"
-            className="w-full h-auto max-h-[500px] object-contain rounded-lg border border-gray-200 shadow-sm"
+            className="w-full h-auto max-h-[400px] object-contain rounded-lg border border-gray-200 shadow-sm"
             style={{ aspectRatio: 'auto' }}
           />
         </div>

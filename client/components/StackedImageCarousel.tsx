@@ -32,7 +32,7 @@ export const StackedImageCarousel = ({ content, isDarkMode = false }: StackedIma
   if (content.length === 1) {
     return (
       <div className="mt-4 flex justify-center">
-        <div className="max-w-xs">
+        <div className="max-w-xs p-4 rounded-lg" style={{backgroundColor: '#627792'}}>
           <a
             href={content[0].url}
             target="_blank"
@@ -57,7 +57,7 @@ export const StackedImageCarousel = ({ content, isDarkMode = false }: StackedIma
 
   return (
     <div className="mt-4 flex justify-center">
-      <div className="relative w-full max-w-md">
+      <div className="relative w-full max-w-md p-4 rounded-lg" style={{backgroundColor: '#627792'}}>
         {/* Carousel container with centered layout */}
         <div className="relative h-48 flex items-center justify-center perspective-1000">
           {content.map((item, index) => {
@@ -133,26 +133,28 @@ export const StackedImageCarousel = ({ content, isDarkMode = false }: StackedIma
           {/* Navigation buttons */}
           <button
             onClick={prevContent}
-            className="absolute left-0 top-1/2 -translate-y-1/2 z-40 bg-black/60 hover:bg-black/80 text-white rounded-full p-2 transition-all duration-200 backdrop-blur-sm transform hover:scale-110"
+            className="absolute left-0 top-1/2 -translate-y-1/2 z-40 text-white rounded-full p-2 transition-all duration-200 backdrop-blur-sm transform hover:scale-110"
+            style={{backgroundColor: '#176CAE'}}
           >
             <ChevronLeft size={16} />
           </button>
 
           <button
             onClick={nextContent}
-            className="absolute right-0 top-1/2 -translate-y-1/2 z-40 bg-black/60 hover:bg-black/80 text-white rounded-full p-2 transition-all duration-200 backdrop-blur-sm transform hover:scale-110"
+            className="absolute right-0 top-1/2 -translate-y-1/2 z-40 text-white rounded-full p-2 transition-all duration-200 backdrop-blur-sm transform hover:scale-110"
+            style={{backgroundColor: '#176CAE'}}
           >
             <ChevronRight size={16} />
           </button>
         </div>
 
         {/* Pagination dots */}
-        <div className="flex justify-center gap-1 mt-3">
+        <div className="flex justify-center gap-3 mt-3">
           {content.map((_, index) => (
             <button
               key={index}
               onClick={() => setCurrentIndex(index)}
-              className={`w-2 h-2 rounded-full transition-all duration-300 ${
+              className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
                 index === currentIndex
                   ? "bg-blue-500 scale-125"
                   : "bg-gray-300 hover:bg-gray-400"

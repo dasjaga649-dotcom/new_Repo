@@ -1228,7 +1228,7 @@ export default function Index() {
         <div
           ref={chatContainerRef}
           className="flex-1 overflow-y-auto py-6 space-y-6 relative scroll-smooth"
-          style={{ scrollBehavior: 'smooth' }}
+          style={{ scrollBehavior: 'smooth', paddingBottom: '120px' }}
         >
           <div className="max-w-4xl mx-auto px-6">
           {/* Modern Voice Animation Overlay */}
@@ -1291,13 +1291,13 @@ export default function Index() {
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <div
-                className={`${message.type === "user" ? "max-w-xs ml-auto" : "max-w-4xl mr-auto"} ${message.type === "user" ? "bg-gray-200 text-gray-800 rounded-2xl rounded-br-md p-4" : "bg-transparent text-gray-900 p-2"}`}
+                className={`${message.type === "user" ? "max-w-xs ml-auto" : "max-w-3xl mr-auto"} ${message.type === "user" ? "bg-gray-200 text-gray-800 rounded-2xl rounded-br-md p-4" : "bg-transparent text-gray-900 p-2"}`}
               >
                 {message.type === "user" ? (
                   <p className="text-sm">{message.content}</p>
                 ) : (
                   <div>
-                    <div className="max-w-none">
+                    <div className="max-w-full overflow-hidden">
                       {(() => {
                         // Show typing animation if this message is currently being typed
                         if (typingMessageId === message.id && displayedText) {
@@ -1318,7 +1318,7 @@ export default function Index() {
                         const formatted = formatAnswerText(answer, darkMode);
                         return (
                           <div>
-                            <div className="prose-sm text-gray-900 leading-relaxed">
+                            <div className="prose-sm text-gray-900 leading-relaxed max-w-full break-words">
                               {formatted.formattedText}
                             </div>
                             {/* Display extracted images from answer - larger main images */}
@@ -1489,7 +1489,7 @@ export default function Index() {
           )}
 
           {/* Auto-scroll anchor */}
-          <div ref={messagesEndRef} className="h-4" />
+          <div ref={messagesEndRef} className="h-8" />
           </div>
         </div>
 

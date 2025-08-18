@@ -11,7 +11,10 @@ import {
   Download,
   Trash2,
   FileText,
+  Search,
+  Sparkles,
 } from "lucide-react";
+import { StackedImageCarousel } from "../components/StackedImageCarousel";
 
 // Type definitions for the backend response
 interface RelatedContent {
@@ -1014,110 +1017,6 @@ export default function Index() {
     };
   };
 
-  // Related Content Carousel Component
-  const RelatedContentCarousel = ({
-    content,
-  }: {
-    content: RelatedContent[];
-  }) => {
-    const [currentIndex, setCurrentIndex] = useState(0);
-
-    if (content.length === 0) return null;
-    if (content.length === 1) {
-      return (
-        <div className="mt-6">
-          <a
-            href={content[0].url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`block ${darkMode ? "border-gray-600" : "border-gray-200"} border rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300 transform hover:scale-[1.03]`}
-          >
-            <img
-              src={
-                content[0].image ||
-                "https://hutechsolutions.com/wp-content/uploads/2024/08/hutech-logo-1.svg"
-              }
-              alt={content[0].title}
-              className="w-full h-32 object-cover bg-gray-100 p-2"
-            />
-            <div className="p-4 bg-transparent">
-              <h5
-                className={`font-medium text-sm hover:text-blue-600 cursor-pointer ${darkMode ? "text-white" : "text-gray-800"}`}
-              >
-                {content[0].title}
-              </h5>
-            </div>
-          </a>
-        </div>
-      );
-    }
-
-    const nextContent = () => {
-      setCurrentIndex((prev) => (prev + 1) % content.length);
-    };
-
-    const prevContent = () => {
-      setCurrentIndex((prev) => (prev - 1 + content.length) % content.length);
-    };
-
-    const currentContent = content[currentIndex];
-
-    return (
-      <div className="mt-6 relative">
-        <a
-          href={currentContent.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`block ${darkMode ? "border-gray-600" : "border-gray-200"} border rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300`}
-        >
-          <div className="relative">
-            <img
-              src={
-                currentContent.image ||
-                "https://hutechsolutions.com/wp-content/uploads/2024/08/hutech-logo-1.svg"
-              }
-              alt={currentContent.title}
-              className="w-full h-32 object-cover bg-gray-100 p-2"
-            />
-
-            {/* Navigation Arrows */}
-            <button
-              onClick={(e) => {
-                e.preventDefault();
-                prevContent();
-              }}
-              className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white rounded-full p-2 transition-all duration-200 backdrop-blur-sm"
-            >
-              <ChevronLeft size={20} />
-            </button>
-
-            <button
-              onClick={(e) => {
-                e.preventDefault();
-                nextContent();
-              }}
-              className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white rounded-full p-2 transition-all duration-200 backdrop-blur-sm"
-            >
-              <ChevronRight size={20} />
-            </button>
-
-            {/* Content Counter */}
-            <div className="absolute bottom-2 left-1/2 -translate-x-1/2 bg-black/50 text-white px-3 py-1 rounded-full text-sm backdrop-blur-sm">
-              {currentIndex + 1} / {content.length}
-            </div>
-          </div>
-
-          <div className="p-4 bg-transparent">
-            <h5
-              className={`font-medium text-sm hover:text-blue-600 ${darkMode ? "text-white" : "text-gray-800"}`}
-            >
-              {currentContent.title}
-            </h5>
-          </div>
-        </a>
-      </div>
-    );
-  };
 
   // Image Carousel Component
   const ImageCarousel = ({ images }: { images: string[] }) => {
@@ -1325,12 +1224,13 @@ export default function Index() {
           </nav>
         </header>
 
-        {/* Chat Messages - Scrollable Area */}
+        {/* Chat Messages - Scrollable Area - Constrained to search bar width */}
         <div
           ref={chatContainerRef}
-          className="flex-1 overflow-y-auto px-6 py-6 space-y-6 relative scroll-smooth"
+          className="flex-1 overflow-y-auto py-6 space-y-6 relative scroll-smooth"
           style={{ scrollBehavior: 'smooth' }}
         >
+          <div className="max-w-4xl mx-auto px-6">
           {/* Modern Voice Animation Overlay */}
           {isRecording && (
             <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50">
@@ -1421,21 +1321,21 @@ export default function Index() {
                             <div className="prose-sm text-gray-900 leading-relaxed">
                               {formatted.formattedText}
                             </div>
-                            {/* Display extracted images from answer */}
-                            {formatted.images.length > 0 && (
-                              <div className="mt-4 space-y-3">
-                                {formatted.images.map((imgUrl, idx) => (
-                                  <div key={idx} className="relative">
-                                    <img
-                                      src={imgUrl}
-                                      alt={`Answer image ${idx + 1}`}
-                                      className="w-full max-w-md h-48 object-cover rounded-lg border border-gray-200 shadow-sm"
-                                    />
-                                    <div className="absolute inset-0 bg-black bg-opacity-20 rounded-lg pointer-events-none"></div>
-                                  </div>
-                                ))}
-                              </div>
-                            )}
+                            {/* Display extracted images from answer - larger main images */}
+            {formatted.images.length > 0 && (
+              <div className="mt-4 space-y-3">
+                {formatted.images.map((imgUrl, idx) => (
+                  <div key={idx} className="relative">
+                    <img
+                      src={imgUrl}
+                      alt={`Answer image ${idx + 1}`}
+                      className="w-full max-w-lg h-64 object-cover rounded-lg border border-gray-200 shadow-sm"
+                    />
+                    <div className="absolute inset-0 bg-black bg-opacity-10 rounded-lg pointer-events-none"></div>
+                  </div>
+                ))}
+              </div>
+            )}
                             {/* Show Hutech logo when no images are present */}
                             {(!message.response?.related_content ||
                               message.response.related_content.length ===
@@ -1456,15 +1356,16 @@ export default function Index() {
                       })()}
                     </div>
 
-                    {/* Show related content only after typing is complete */}
+                    {/* Show related content only after typing is complete - using new stacked carousel */}
                     {(showImages[message.id] ||
                       (typingMessageId !== message.id &&
                         typingMessageId !== null) ||
                       typingMessageId === null) &&
                       message.response?.related_content &&
                       message.response.related_content.length > 0 && (
-                        <RelatedContentCarousel
+                        <StackedImageCarousel
                           content={message.response.related_content}
+                          isDarkMode={darkMode}
                         />
                       )}
 
@@ -1589,39 +1490,9 @@ export default function Index() {
 
           {/* Auto-scroll anchor */}
           <div ref={messagesEndRef} className="h-4" />
-        </div>
-
-        {/* Recommendations Bar - Above Input */}
-        <div
-          className={`${darkMode ? "bg-gray-800 border-gray-700" : "bg-white border-gray-200"} border-t px-6 py-3 flex-shrink-0 shadow-sm`}
-        >
-          <div className="max-w-4xl mx-auto">
-            <div className="mb-2">
-              <h3 className={`text-sm font-medium ${darkMode ? "text-gray-300" : "text-gray-600"}`}>
-                Recommended questions:
-              </h3>
-            </div>
-            <div
-              className="flex gap-2 overflow-x-auto scrollbar-hide pb-1"
-              style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-            >
-              {(recommendations.length > 0 ? recommendations : [
-                "What services do we provide?",
-                "Where are our offices?",
-                "What is our tech stack?",
-                "What certifications do we have?"
-              ]).map((rec, index) => (
-                <button
-                  key={index}
-                  onClick={() => handleQuestionSubmit(rec)}
-                  className={`flex-shrink-0 px-4 py-2 ${darkMode ? "bg-blue-900 hover:bg-blue-800 text-blue-200 border-blue-700" : "bg-blue-50 hover:bg-blue-100 text-blue-700 border-blue-200"} rounded-full text-sm transition-all duration-200 transform hover:scale-105 border shadow-sm hover:shadow-md`}
-                >
-                  {rec.length > 40 ? rec.substring(0, 40) + "..." : rec}
-                </button>
-              ))}
-            </div>
           </div>
         </div>
+
 
         {/* Confirmation Popup */}
         {showClearConfirm && (
@@ -1668,9 +1539,9 @@ export default function Index() {
           className="hidden"
         />
 
-        {/* Sticky Input Bar */}
+        {/* Sticky Input Bar with integrated recommendations */}
         <div
-          className={`${darkMode ? "bg-gray-800 border-gray-700" : "bg-white border-gray-200"} border-t px-6 py-4 flex-shrink-0 fixed bottom-0 left-0 right-0 z-50 backdrop-blur-sm bg-opacity-95`}
+          className={`${darkMode ? "bg-gray-800 border-gray-700" : "bg-white border-gray-200"} border-t px-6 py-4 flex-shrink-0 fixed bottom-0 left-0 right-0 z-50 backdrop-blur-sm bg-opacity-95 shadow-lg`}
         >
           <div className="max-w-4xl mx-auto relative">
             {/* File Upload Inputs (Hidden) */}
@@ -1757,8 +1628,33 @@ export default function Index() {
               </div>
             )}
 
+            {/* Recommendations inside search bar */}
+            {(recommendations.length > 0 || !isConversationMode) && (
+              <div className="mb-3">
+                <div
+                  className="flex gap-2 overflow-x-auto scrollbar-hide pb-1"
+                  style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+                >
+                  {(recommendations.length > 0 ? recommendations : [
+                    "What services do we provide?",
+                    "Where are our offices?",
+                    "What is our tech stack?",
+                    "What certifications do we have?"
+                  ]).map((rec, index) => (
+                    <button
+                      key={index}
+                      onClick={() => handleQuestionSubmit(rec)}
+                      className={`flex-shrink-0 px-3 py-1.5 ${darkMode ? "bg-blue-900/50 hover:bg-blue-800 text-blue-200 border-blue-700/50" : "bg-blue-50 hover:bg-blue-100 text-blue-700 border-blue-200"} rounded-full text-xs transition-all duration-200 transform hover:scale-105 border shadow-sm hover:shadow-md backdrop-blur-sm`}
+                    >
+                      {rec.length > 35 ? rec.substring(0, 35) + "..." : rec}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div
-              className={`flex items-center gap-3 ${darkMode ? "bg-gray-700" : "bg-gray-100"} rounded-full p-3 transition-all duration-300 ${isLoading ? "bg-gradient-to-r from-blue-50 via-purple-50 to-pink-50 border-2 border-blue-300 shadow-lg scale-105" : `${darkMode ? "hover:bg-gray-600" : "hover:bg-gray-200"} hover:shadow-md`}`}
+              className={`flex items-center gap-3 ${darkMode ? "bg-gray-700" : "bg-gray-100"} rounded-full p-3 transition-all duration-500 ${isLoading ? "bg-gradient-to-r from-blue-50 via-purple-50 to-pink-50 border-2 border-blue-300 shadow-2xl scale-105 animate-pulse" : `${darkMode ? "hover:bg-gray-600" : "hover:bg-gray-200"} hover:shadow-lg`} transform-gpu`}
             >
               {/* Left side - Voice only */}
               <div className="flex items-center gap-2">
@@ -1776,16 +1672,26 @@ export default function Index() {
                 </button>
               </div>
 
-              {/* Input field */}
-              <input
-                type="text"
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
-                onKeyPress={(e) => e.key === "Enter" && handleInputSubmit()}
-                placeholder={isRecording ? "Listening..." : "How can I help?"}
-                disabled={isLoading || isRecording}
-                className={`flex-1 bg-transparent outline-none ${darkMode ? "text-white placeholder-gray-400" : "text-gray-800 placeholder-gray-500"} disabled:opacity-50`}
-              />
+              {/* Input field with enhanced animation */}
+              <div className="flex-1 relative">
+                {isLoading && (
+                  <div className="absolute inset-0 flex items-center">
+                    <div className="flex items-center gap-2 text-blue-600">
+                      <Sparkles size={16} className="animate-spin" />
+                      <span className="text-sm animate-pulse">AI is thinking...</span>
+                    </div>
+                  </div>
+                )}
+                <input
+                  type="text"
+                  value={inputValue}
+                  onChange={(e) => setInputValue(e.target.value)}
+                  onKeyPress={(e) => e.key === "Enter" && handleInputSubmit()}
+                  placeholder={isRecording ? "🎤 Listening..." : isLoading ? "" : "✨ Ask me anything..."}
+                  disabled={isLoading || isRecording}
+                  className={`w-full bg-transparent outline-none transition-all duration-300 ${isLoading ? "opacity-50" : "opacity-100"} ${darkMode ? "text-white placeholder-gray-400" : "text-gray-800 placeholder-gray-500"} disabled:opacity-50`}
+                />
+              </div>
 
               {/* Right side controls */}
               <div className="flex items-center gap-2">
@@ -1841,20 +1747,23 @@ export default function Index() {
                   </svg>
                 </button>
 
-                {/* Send button */}
+                {/* Send button with enhanced animation */}
                 <button
                   onClick={handleInputSubmit}
                   disabled={isLoading || !inputValue.trim() || isRecording}
                   className={`p-2 rounded-full transition-all duration-300 transform ${
                     isLoading || isRecording
-                      ? "bg-gray-400 cursor-not-allowed"
-                      : "bg-blue-600 hover:bg-blue-700 hover:scale-105 active:scale-95"
-                  } text-white disabled:opacity-50 disabled:hover:scale-100`}
+                      ? "bg-gradient-to-r from-gray-400 to-gray-500 cursor-not-allowed"
+                      : "bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 hover:scale-110 active:scale-95 hover:shadow-lg"
+                  } text-white disabled:opacity-50 disabled:hover:scale-100 shadow-md`}
                 >
                   {isLoading ? (
-                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                    <div className="w-4 h-4 relative">
+                      <div className="absolute inset-0 border-2 border-white/30 rounded-full"></div>
+                      <div className="absolute inset-0 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                    </div>
                   ) : (
-                    <Send size={16} />
+                    <Send size={16} className="transform transition-transform duration-200" />
                   )}
                 </button>
               </div>

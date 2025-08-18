@@ -981,10 +981,10 @@ export default function Index() {
           formattedContent.push(
             <div
               key={index}
-              className={`mb-2 ${darkMode ? "text-gray-100" : "text-gray-700"} ml-4 flex items-start`}
+              className={`mb-2 ${darkMode ? "text-gray-100" : "text-gray-700"} ml-4 flex items-start break-words`}
             >
-              <span className="text-blue-600 mr-2 mt-1">•</span>
-              <span>{processedLine}</span>
+              <span className="text-blue-600 mr-2 mt-1 flex-shrink-0">•</span>
+              <span className="break-words overflow-wrap-anywhere">{processedLine}</span>
             </div>,
           );
           return;
@@ -1010,7 +1010,7 @@ export default function Index() {
         formattedContent.push(
           <div
             key={index}
-            className={`mb-2 ${darkMode ? "text-gray-100" : "text-gray-700"}`}
+            className={`mb-2 ${darkMode ? "text-gray-100" : "text-gray-700"} break-words overflow-wrap-anywhere`}
           >
             {processedLine}
           </div>,

@@ -138,7 +138,7 @@ export default function Index() {
         requestAnimationFrame(() => {
           messagesEndRef.current?.scrollIntoView({
             behavior: "smooth",
-            block: "nearest"
+            block: "nearest",
           });
         });
       };
@@ -154,7 +154,7 @@ export default function Index() {
         requestAnimationFrame(() => {
           messagesEndRef.current?.scrollIntoView({
             behavior: "smooth",
-            block: "nearest"
+            block: "nearest",
           });
         });
       };
@@ -171,7 +171,7 @@ export default function Index() {
         requestAnimationFrame(() => {
           messagesEndRef.current?.scrollIntoView({
             behavior: "smooth",
-            block: "nearest"
+            block: "nearest",
           });
         });
       };
@@ -724,22 +724,26 @@ export default function Index() {
 
           // Handle specific error types
           switch (event.error) {
-            case 'aborted':
+            case "aborted":
               console.log("Speech recognition was aborted");
               break;
-            case 'audio-capture':
-              alert("No microphone was found. Please check your microphone settings.");
+            case "audio-capture":
+              alert(
+                "No microphone was found. Please check your microphone settings.",
+              );
               break;
-            case 'not-allowed':
-              alert("Microphone permission was denied. Please allow microphone access.");
+            case "not-allowed":
+              alert(
+                "Microphone permission was denied. Please allow microphone access.",
+              );
               break;
-            case 'network':
+            case "network":
               alert("Network error occurred during speech recognition.");
               break;
-            case 'no-speech':
+            case "no-speech":
               console.log("No speech was detected");
               break;
-            case 'service-not-allowed':
+            case "service-not-allowed":
               alert("Speech recognition service is not allowed.");
               break;
             default:
@@ -761,7 +765,6 @@ export default function Index() {
         setRecordingTimer(autoStopTimer);
         recognition.start();
         setVoiceRecognition(recognition);
-
       } catch (error) {
         console.error("Error starting speech recognition:", error);
         setIsRecording(false);
@@ -878,9 +881,13 @@ export default function Index() {
             formattedContent.push(
               <div key={`list-${listIndex++}`} className="mb-4 max-w-full">
                 {listType === "ul" ? (
-                  <ul className="list-none space-y-2 break-words">{currentList}</ul>
+                  <ul className="list-none space-y-2 break-words">
+                    {currentList}
+                  </ul>
                 ) : (
-                  <ol className="list-none space-y-2 break-words">{currentList}</ol>
+                  <ol className="list-none space-y-2 break-words">
+                    {currentList}
+                  </ol>
                 )}
               </div>,
             );
@@ -916,7 +923,9 @@ export default function Index() {
               className={`flex items-start ${darkMode ? "text-gray-100" : "text-gray-700"} break-words`}
             >
               <span className="text-blue-600 mr-2 mt-1 flex-shrink-0">•</span>
-              <span className="break-words overflow-wrap-anywhere">{processedLine}</span>
+              <span className="break-words overflow-wrap-anywhere">
+                {processedLine}
+              </span>
             </li>,
           );
         } else if (!isInList && part.trim()) {
@@ -984,7 +993,9 @@ export default function Index() {
               className={`mb-2 ${darkMode ? "text-gray-100" : "text-gray-700"} ml-4 flex items-start break-words`}
             >
               <span className="text-blue-600 mr-2 mt-1 flex-shrink-0">•</span>
-              <span className="break-words overflow-wrap-anywhere">{processedLine}</span>
+              <span className="break-words overflow-wrap-anywhere">
+                {processedLine}
+              </span>
             </div>,
           );
           return;
@@ -1024,7 +1035,6 @@ export default function Index() {
     };
   };
 
-
   // Image Carousel Component
   const ImageCarousel = ({ images }: { images: string[] }) => {
     const [currentIndex, setCurrentIndex] = useState(0);
@@ -1037,7 +1047,7 @@ export default function Index() {
             src={images[0]}
             alt="Response image"
             className="w-full h-auto max-h-[400px] object-contain rounded-lg border border-gray-200 shadow-sm"
-            style={{ aspectRatio: 'auto' }}
+            style={{ aspectRatio: "auto" }}
           />
         </div>
       );
@@ -1058,7 +1068,7 @@ export default function Index() {
             src={images[currentIndex]}
             alt={`Response image ${currentIndex + 1}`}
             className="w-full h-auto max-h-[400px] object-contain transition-all duration-300"
-            style={{ aspectRatio: 'auto' }}
+            style={{ aspectRatio: "auto" }}
           />
 
           {/* Navigation Arrows */}
@@ -1235,236 +1245,247 @@ export default function Index() {
         <div
           ref={chatContainerRef}
           className="flex-1 overflow-y-auto py-6 space-y-6 relative scroll-smooth"
-          style={{ scrollBehavior: 'smooth', paddingBottom: '120px' }}
+          style={{ scrollBehavior: "smooth", paddingBottom: "120px" }}
         >
           <div className="max-w-4xl mx-auto px-6">
-          {/* Modern Voice Animation Overlay */}
-          {isRecording && (
-            <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50">
-              <div className="bg-gradient-to-br from-orange-500 via-blue-500 to-orange-600 rounded-3xl p-8 shadow-2xl">
-                <div className="flex flex-col items-center gap-6">
-                  <div className="relative">
-                    {/* Animated mic icon */}
-                    <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center animate-voicePulse">
-                      <Mic size={40} className="text-blue-600" />
-                    </div>
-                    {/* Ripple effect */}
-                    <div className="absolute inset-0 rounded-full border-4 border-white/30 animate-ping"></div>
-                    <div
-                      className="absolute -inset-2 rounded-full border-2 border-white/20 animate-ping"
-                      style={{ animationDelay: "0.5s" }}
-                    ></div>
-                    <div
-                      className="absolute -inset-4 rounded-full border border-white/10 animate-ping"
-                      style={{ animationDelay: "1s" }}
-                    ></div>
-                  </div>
-                  <div className="text-center">
-                    <h3 className="text-white text-xl font-semibold mb-2">
-                      Listening...
-                    </h3>
-                    <p className="text-white/80 text-sm">
-                      Speak clearly and I'll understand
-                    </p>
-                  </div>
-                  {/* Sound waves animation */}
-                  <div className="flex items-center gap-1">
-                    {[...Array(5)].map((_, i) => (
+            {/* Modern Voice Animation Overlay */}
+            {isRecording && (
+              <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50">
+                <div className="bg-gradient-to-br from-orange-500 via-blue-500 to-orange-600 rounded-3xl p-8 shadow-2xl">
+                  <div className="flex flex-col items-center gap-6">
+                    <div className="relative">
+                      {/* Animated mic icon */}
+                      <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center animate-voicePulse">
+                        <Mic size={40} className="text-blue-600" />
+                      </div>
+                      {/* Ripple effect */}
+                      <div className="absolute inset-0 rounded-full border-4 border-white/30 animate-ping"></div>
                       <div
-                        key={i}
-                        className="w-1 bg-white/60 rounded-full animate-pulse"
-                        style={{
-                          height: `${Math.random() * 30 + 10}px`,
-                          animationDelay: `${i * 0.1}s`,
-                          animationDuration: "0.8s",
-                        }}
-                      />
-                    ))}
+                        className="absolute -inset-2 rounded-full border-2 border-white/20 animate-ping"
+                        style={{ animationDelay: "0.5s" }}
+                      ></div>
+                      <div
+                        className="absolute -inset-4 rounded-full border border-white/10 animate-ping"
+                        style={{ animationDelay: "1s" }}
+                      ></div>
+                    </div>
+                    <div className="text-center">
+                      <h3 className="text-white text-xl font-semibold mb-2">
+                        Listening...
+                      </h3>
+                      <p className="text-white/80 text-sm">
+                        Speak clearly and I'll understand
+                      </p>
+                    </div>
+                    {/* Sound waves animation */}
+                    <div className="flex items-center gap-1">
+                      {[...Array(5)].map((_, i) => (
+                        <div
+                          key={i}
+                          className="w-1 bg-white/60 rounded-full animate-pulse"
+                          style={{
+                            height: `${Math.random() * 30 + 10}px`,
+                            animationDelay: `${i * 0.1}s`,
+                            animationDuration: "0.8s",
+                          }}
+                        />
+                      ))}
+                    </div>
+                    <button
+                      onClick={() => setIsRecording(false)}
+                      className="mt-4 px-6 py-2 bg-white/20 hover:bg-white/30 text-white rounded-full transition-all duration-200 backdrop-blur-sm border border-white/20"
+                    >
+                      Stop Listening
+                    </button>
                   </div>
-                  <button
-                    onClick={() => setIsRecording(false)}
-                    className="mt-4 px-6 py-2 bg-white/20 hover:bg-white/30 text-white rounded-full transition-all duration-200 backdrop-blur-sm border border-white/20"
-                  >
-                    Stop Listening
-                  </button>
                 </div>
-              </div>
-            </div>
-          )}
-          {messages.map((message, index) => (
-            <div
-              key={message.id}
-              className={`flex ${message.type === "user" ? "justify-end" : "justify-start"} animate-fadeInUp mb-4`}
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <div
-                className={`${message.type === "user" ? "max-w-xs ml-auto" : "max-w-full mr-auto"} ${message.type === "user" ? "bg-gray-200 text-gray-800 rounded-2xl rounded-br-md p-4" : "bg-transparent text-gray-900 p-2"}`}
-              >
-                {message.type === "user" ? (
-                  <p className="text-sm">{message.content}</p>
-                ) : (
-                  <div>
-                    <div className="max-w-full overflow-hidden">
-                      {(() => {
-                        // Show typing animation if this message is currently being typed
-                        if (typingMessageId === message.id && displayedText) {
-                          return (
-                            <div className="prose-sm text-gray-900">
-                              <div className="whitespace-pre-wrap">
-                                {displayedText}
-                              </div>
-                              <span className="animate-pulse text-blue-500">
-                                |
-                              </span>
-                            </div>
-                          );
-                        }
-
-                        // Show complete message
-                        const answer = message.response?.answer || "";
-                        const formatted = formatAnswerText(answer, darkMode);
-                        return (
-                          <div>
-                            <div className="prose-sm text-gray-900 leading-relaxed max-w-full break-words">
-                              {formatted.formattedText}
-                            </div>
-                            {/* Display extracted images from answer - larger main images */}
-            {formatted.images.length > 0 && (
-              <div className="mt-4 space-y-3">
-                {formatted.images.map((imgUrl, idx) => (
-                  <div key={idx} className="relative max-w-2xl">
-                    <img
-                      src={imgUrl}
-                      alt={`Answer image ${idx + 1}`}
-                      className="w-full h-48 object-cover rounded-lg border border-gray-200 shadow-sm"
-                    />
-                    <div className="absolute inset-0 bg-black bg-opacity-10 rounded-lg pointer-events-none"></div>
-                  </div>
-                ))}
               </div>
             )}
-                            {/* Show Hutech logo when no images are present */}
-                            {(!message.response?.related_content ||
-                              message.response.related_content.length ===
-                                0) && (
-                              <div className="mt-4 flex items-center gap-2 opacity-70">
-                                <img
-                                  src="https://hutechsolutions.com/wp-content/uploads/2024/08/hutech-logo-1.svg"
-                                  alt="Hutech Solutions"
-                                  className="h-6 w-auto"
-                                />
-                                <span className="text-xs text-gray-500">
-                                  Powered by Hutech AI
+            {messages.map((message, index) => (
+              <div
+                key={message.id}
+                className={`flex ${message.type === "user" ? "justify-end" : "justify-start"} animate-fadeInUp mb-4`}
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <div
+                  className={`${message.type === "user" ? "max-w-xs ml-auto" : "max-w-full mr-auto"} ${message.type === "user" ? "bg-gray-200 text-gray-800 rounded-2xl rounded-br-md p-4" : "bg-transparent text-gray-900 p-2"}`}
+                >
+                  {message.type === "user" ? (
+                    <p className="text-sm">{message.content}</p>
+                  ) : (
+                    <div>
+                      <div className="max-w-full overflow-hidden">
+                        {(() => {
+                          // Show typing animation if this message is currently being typed
+                          if (typingMessageId === message.id && displayedText) {
+                            return (
+                              <div className="prose-sm text-gray-900">
+                                <div className="whitespace-pre-wrap">
+                                  {displayedText}
+                                </div>
+                                <span className="animate-pulse text-blue-500">
+                                  |
                                 </span>
                               </div>
-                            )}
-                          </div>
-                        );
-                      })()}
-                    </div>
+                            );
+                          }
 
-                    {/* Show related content only after typing is complete - using new stacked carousel */}
-                    {(showImages[message.id] ||
-                      (typingMessageId !== message.id &&
-                        typingMessageId !== null) ||
-                      typingMessageId === null) &&
-                      message.response?.related_content &&
-                      message.response.related_content.length > 0 && (
-                        <StackedImageCarousel
-                          content={message.response.related_content}
-                          isDarkMode={darkMode}
-                        />
-                      )}
+                          // Show complete message
+                          const answer = message.response?.answer || "";
+                          const formatted = formatAnswerText(answer, darkMode);
+                          return (
+                            <div>
+                              <div className="prose-sm text-gray-900 leading-relaxed max-w-full break-words">
+                                {formatted.formattedText}
+                              </div>
+                              {/* Display extracted images from answer - larger main images */}
+                              {formatted.images.length > 0 && (
+                                <div className="mt-4 space-y-3">
+                                  {formatted.images.map((imgUrl, idx) => (
+                                    <div
+                                      key={idx}
+                                      className="relative max-w-2xl"
+                                    >
+                                      <img
+                                        src={imgUrl}
+                                        alt={`Answer image ${idx + 1}`}
+                                        className="w-full h-48 object-cover rounded-lg border border-gray-200 shadow-sm"
+                                      />
+                                      <div className="absolute inset-0 bg-black bg-opacity-10 rounded-lg pointer-events-none"></div>
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                              {/* Show Hutech logo when no images are present */}
+                              {(!message.response?.related_content ||
+                                message.response.related_content.length ===
+                                  0) && (
+                                <div className="mt-4 flex items-center gap-2 opacity-70">
+                                  <img
+                                    src="https://hutechsolutions.com/wp-content/uploads/2024/08/hutech-logo-1.svg"
+                                    alt="Hutech Solutions"
+                                    className="h-6 w-auto"
+                                  />
+                                  <span className="text-xs text-gray-500">
+                                    Powered by Hutech AI
+                                  </span>
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })()}
+                      </div>
 
-                    {/* File download links when file_links are present */}
-                    {(showImages[message.id] ||
-                      (typingMessageId !== message.id &&
-                        typingMessageId !== null) ||
-                      typingMessageId === null) &&
-                      message.response?.file_links &&
-                      message.response.file_links.length > 0 && (
-                        <div className="mt-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
-                          <h6 className="text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2">
-                            <svg
-                              width="16"
-                              height="16"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2"
-                            >
-                              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                              <polyline points="14,2 14,8 20,8" />
-                              <line x1="16" y1="13" x2="8" y2="13" />
-                              <line x1="16" y1="17" x2="8" y2="17" />
-                              <polyline points="10,9 9,9 8,9" />
-                            </svg>
-                            Available Files
-                          </h6>
-                          <div className="space-y-2">
-                            {message.response.file_links.map((link, index) => (
-                              <a
-                                key={index}
-                                href={link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center gap-2 p-2 bg-white rounded border hover:border-blue-300 hover:bg-blue-50 transition-all duration-200 group"
+                      {/* Show related content only after typing is complete - using new stacked carousel */}
+                      {(showImages[message.id] ||
+                        (typingMessageId !== message.id &&
+                          typingMessageId !== null) ||
+                        typingMessageId === null) &&
+                        message.response?.related_content &&
+                        message.response.related_content.length > 0 && (
+                          <StackedImageCarousel
+                            content={message.response.related_content}
+                            isDarkMode={darkMode}
+                          />
+                        )}
+
+                      {/* File download links when file_links are present */}
+                      {(showImages[message.id] ||
+                        (typingMessageId !== message.id &&
+                          typingMessageId !== null) ||
+                        typingMessageId === null) &&
+                        message.response?.file_links &&
+                        message.response.file_links.length > 0 && (
+                          <div className="mt-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                            <h6 className="text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2">
+                              <svg
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
                               >
-                                <svg
-                                  width="14"
-                                  height="14"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  strokeWidth="2"
-                                  className="text-blue-600"
-                                >
-                                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                                  <polyline points="7,10 12,15 17,10" />
-                                  <line x1="12" y1="15" x2="12" y2="3" />
-                                </svg>
-                                <span className="text-sm text-gray-700 group-hover:text-blue-600 flex-1">
-                                  {link.split("/").pop() || `File ${index + 1}`}
-                                </span>
-                                <span className="text-xs text-gray-500 group-hover:text-blue-500">
-                                  Download
-                                </span>
-                              </a>
-                            ))}
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14,2 14,8 20,8" />
+                                <line x1="16" y1="13" x2="8" y2="13" />
+                                <line x1="16" y1="17" x2="8" y2="17" />
+                                <polyline points="10,9 9,9 8,9" />
+                              </svg>
+                              Available Files
+                            </h6>
+                            <div className="space-y-2">
+                              {message.response.file_links.map(
+                                (link, index) => (
+                                  <a
+                                    key={index}
+                                    href={link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex items-center gap-2 p-2 bg-white rounded border hover:border-blue-300 hover:bg-blue-50 transition-all duration-200 group"
+                                  >
+                                    <svg
+                                      width="14"
+                                      height="14"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      strokeWidth="2"
+                                      className="text-blue-600"
+                                    >
+                                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                      <polyline points="7,10 12,15 17,10" />
+                                      <line x1="12" y1="15" x2="12" y2="3" />
+                                    </svg>
+                                    <span className="text-sm text-gray-700 group-hover:text-blue-600 flex-1">
+                                      {link.split("/").pop() ||
+                                        `File ${index + 1}`}
+                                    </span>
+                                    <span className="text-xs text-gray-500 group-hover:text-blue-500">
+                                      Download
+                                    </span>
+                                  </a>
+                                ),
+                              )}
+                            </div>
                           </div>
-                        </div>
-                      )}
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
-
-          {isLoading && !isTyping && (
-            <div className="flex justify-start animate-fadeInUp mb-4">
-              <div className="max-w-4xl mr-auto bg-transparent p-2">
-                <div className="bg-gray-100 rounded-2xl p-4 shadow-sm">
-                  <div className="flex items-center gap-3">
-                    {/* Three colored dots */}
-                    <div className="flex gap-1">
-                      <div className="w-3 h-3 bg-blue-500 rounded-full animate-bounce"></div>
-                      <div className="w-3 h-3 bg-green-500 rounded-full animate-bounce" style={{ animationDelay: "0.1s" }}></div>
-                      <div className="w-3 h-3 bg-orange-500 rounded-full animate-bounce" style={{ animationDelay: "0.2s" }}></div>
+                        )}
                     </div>
-                    <span className="text-gray-700 font-medium text-sm">
-                      AI is thinking...
-                    </span>
+                  )}
+                </div>
+              </div>
+            ))}
+
+            {isLoading && !isTyping && (
+              <div className="flex justify-start animate-fadeInUp mb-4">
+                <div className="max-w-4xl mr-auto bg-transparent p-2">
+                  <div className="bg-gray-100 rounded-2xl p-4 shadow-sm">
+                    <div className="flex items-center gap-3">
+                      {/* Three colored dots */}
+                      <div className="flex gap-1">
+                        <div className="w-3 h-3 bg-blue-500 rounded-full animate-bounce"></div>
+                        <div
+                          className="w-3 h-3 bg-green-500 rounded-full animate-bounce"
+                          style={{ animationDelay: "0.1s" }}
+                        ></div>
+                        <div
+                          className="w-3 h-3 bg-orange-500 rounded-full animate-bounce"
+                          style={{ animationDelay: "0.2s" }}
+                        ></div>
+                      </div>
+                      <span className="text-gray-700 font-medium text-sm">
+                        AI is thinking...
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          )}
+            )}
 
-          {/* Auto-scroll anchor */}
-          <div ref={messagesEndRef} className="h-8" />
+            {/* Auto-scroll anchor */}
+            <div ref={messagesEndRef} className="h-8" />
           </div>
         </div>
-
 
         {/* Confirmation Popup */}
         {showClearConfirm && (
@@ -1512,9 +1533,7 @@ export default function Index() {
         />
 
         {/* Sticky Input Bar with integrated recommendations */}
-        <div
-          className="pb-4 flex-shrink-0 fixed bottom-0 left-0 right-0 z-50"
-        >
+        <div className="pb-4 flex-shrink-0 fixed bottom-0 left-0 right-0 z-50">
           <div className="max-w-4xl mx-auto relative">
             {/* File Upload Inputs (Hidden) */}
             <input
@@ -1607,12 +1626,15 @@ export default function Index() {
                   className="flex gap-2 overflow-x-auto scrollbar-hide pb-1"
                   style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
                 >
-                  {(recommendations.length > 0 ? recommendations : [
-                    "What services do we provide?",
-                    "Where are our offices?",
-                    "What is our tech stack?",
-                    "What certifications do we have?"
-                  ]).map((rec, index) => (
+                  {(recommendations.length > 0
+                    ? recommendations
+                    : [
+                        "What services do we provide?",
+                        "Where are our offices?",
+                        "What is our tech stack?",
+                        "What certifications do we have?",
+                      ]
+                  ).map((rec, index) => (
                     <button
                       key={index}
                       onClick={() => handleQuestionSubmit(rec)}
@@ -1650,7 +1672,9 @@ export default function Index() {
                   <div className="absolute inset-0 flex items-center">
                     <div className="flex items-center gap-2 text-blue-600">
                       <Sparkles size={16} className="animate-spin" />
-                      <span className="text-sm animate-pulse">AI is thinking...</span>
+                      <span className="text-sm animate-pulse">
+                        AI is thinking...
+                      </span>
                     </div>
                   </div>
                 )}
@@ -1659,7 +1683,13 @@ export default function Index() {
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   onKeyPress={(e) => e.key === "Enter" && handleInputSubmit()}
-                  placeholder={isRecording ? "🎤 Listening..." : isLoading ? "" : "✨ Ask me anything..."}
+                  placeholder={
+                    isRecording
+                      ? "🎤 Listening..."
+                      : isLoading
+                        ? ""
+                        : "✨ Ask me anything..."
+                  }
                   disabled={isLoading || isRecording}
                   className={`w-full bg-transparent outline-none transition-all duration-300 ${isLoading ? "opacity-50" : "opacity-100"} ${darkMode ? "text-white placeholder-gray-400" : "text-gray-800 placeholder-gray-500"} disabled:opacity-50`}
                 />
@@ -1735,7 +1765,10 @@ export default function Index() {
                       <div className="absolute inset-0 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
                     </div>
                   ) : (
-                    <Send size={16} className="transform transition-transform duration-200" />
+                    <Send
+                      size={16}
+                      className="transform transition-transform duration-200"
+                    />
                   )}
                 </button>
               </div>
@@ -1859,10 +1892,10 @@ export default function Index() {
             <span
               className="font-extrabold bg-gradient-to-r from-[#1192EE] via-[#1192EE] to-[#FF9D00] bg-clip-text text-transparent"
               style={{
-                background: 'linear-gradient(45deg, #1192EE 10%, #FF9D00 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text'
+                background: "linear-gradient(45deg, #1192EE 10%, #FF9D00 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
               }}
             >
               AI assistant!
@@ -1955,11 +1988,8 @@ export default function Index() {
         </div>
       )}
 
-
       {/* Sticky Input Bar */}
-      <div
-        className="pb-4 flex-shrink-0 fixed bottom-0 left-0 right-0 z-50"
-      >
+      <div className="pb-4 flex-shrink-0 fixed bottom-0 left-0 right-0 z-50">
         <div className="max-w-4xl mx-auto relative">
           {/* File Upload Inputs (Hidden) */}
           <input
@@ -2020,7 +2050,9 @@ export default function Index() {
                 <div className="absolute inset-0 flex items-center">
                   <div className="flex items-center gap-2 text-blue-600">
                     <Sparkles size={16} className="animate-spin" />
-                    <span className="text-sm animate-pulse">AI is thinking...</span>
+                    <span className="text-sm animate-pulse">
+                      AI is thinking...
+                    </span>
                   </div>
                 </div>
               )}
@@ -2029,7 +2061,13 @@ export default function Index() {
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyPress={(e) => e.key === "Enter" && handleInputSubmit()}
-                placeholder={isRecording ? "🎤 Listening..." : isLoading ? "" : "✨ Ask me anything..."}
+                placeholder={
+                  isRecording
+                    ? "🎤 Listening..."
+                    : isLoading
+                      ? ""
+                      : "✨ Ask me anything..."
+                }
                 disabled={isLoading || isRecording}
                 className={`w-full bg-transparent outline-none transition-all duration-300 ${isLoading ? "opacity-50" : "opacity-100"} ${darkMode ? "text-white placeholder-gray-400" : "text-gray-800 placeholder-gray-500"} disabled:opacity-50`}
               />
@@ -2105,7 +2143,10 @@ export default function Index() {
                     <div className="absolute inset-0 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
                   </div>
                 ) : (
-                  <Send size={16} className="transform transition-transform duration-200" />
+                  <Send
+                    size={16}
+                    className="transform transition-transform duration-200"
+                  />
                 )}
               </button>
             </div>

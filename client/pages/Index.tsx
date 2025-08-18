@@ -876,11 +876,11 @@ export default function Index() {
         ) {
           if (currentList.length > 0) {
             formattedContent.push(
-              <div key={`list-${listIndex++}`} className="mb-4">
+              <div key={`list-${listIndex++}`} className="mb-4 max-w-full">
                 {listType === "ul" ? (
-                  <ul className="list-none space-y-2">{currentList}</ul>
+                  <ul className="list-none space-y-2 break-words">{currentList}</ul>
                 ) : (
-                  <ol className="list-none space-y-2">{currentList}</ol>
+                  <ol className="list-none space-y-2 break-words">{currentList}</ol>
                 )}
               </div>,
             );

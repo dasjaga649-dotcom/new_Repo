@@ -1856,7 +1856,15 @@ export default function Index() {
             className={`text-2xl font-bold ${darkMode ? "text-white" : "text-gray-800"} mb-2`}
           >
             Hello, this is an{" "}
-            <span className="animate-colorCycle font-extrabold">
+            <span
+              className="font-extrabold bg-gradient-to-r from-[#1192EE] via-[#1192EE] to-[#FF9D00] bg-clip-text text-transparent"
+              style={{
+                background: 'linear-gradient(45deg, #1192EE 10%, #FF9D00 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text'
+              }}
+            >
               AI assistant!
             </span>
           </h2>

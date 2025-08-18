@@ -37,7 +37,7 @@ export const StackedImageCarousel = ({ content, isDarkMode = false }: StackedIma
           <img
             src={content[0].image || "https://hutechsolutions.com/wp-content/uploads/2024/08/hutech-logo-1.svg"}
             alt={content[0].title}
-            className="w-full h-24 object-cover bg-gray-100"
+            className="w-full h-20 object-cover bg-gray-100"
           />
           <div className="p-3 bg-transparent">
             <h5 className={`font-medium text-xs hover:text-blue-600 cursor-pointer ${isDarkMode ? "text-white" : "text-gray-800"}`}>

@@ -70,20 +70,20 @@ export const StackedImageCarousel = ({ content, isDarkMode = false }: StackedIma
             zIndexValue = 30;
             scaleValue = 1;
           } else if (isPrev) {
-            transformStyle = "translateX(-80px) translateZ(-100px) rotateY(45deg)";
-            opacityValue = 0.6;
+            transformStyle = "translateX(-60px) translateZ(-80px) rotateY(35deg)";
+            opacityValue = 0.7;
             zIndexValue = 20;
-            scaleValue = 0.85;
+            scaleValue = 0.8;
           } else if (isNext) {
-            transformStyle = "translateX(80px) translateZ(-100px) rotateY(-45deg)";
-            opacityValue = 0.6;
+            transformStyle = "translateX(60px) translateZ(-80px) rotateY(-35deg)";
+            opacityValue = 0.7;
             zIndexValue = 20;
-            scaleValue = 0.85;
+            scaleValue = 0.8;
           } else {
-            transformStyle = "translateX(0) translateZ(-200px) rotateY(0deg)";
-            opacityValue = 0.3;
+            transformStyle = "translateX(0) translateZ(-150px) rotateY(0deg)";
+            opacityValue = 0.4;
             zIndexValue = 10;
-            scaleValue = 0.7;
+            scaleValue = 0.6;
           }
 
           return (
@@ -106,10 +106,10 @@ export const StackedImageCarousel = ({ content, isDarkMode = false }: StackedIma
                 <img
                   src={item.image || "https://hutechsolutions.com/wp-content/uploads/2024/08/hutech-logo-1.svg"}
                   alt={item.title}
-                  className="w-full h-24 object-cover bg-gray-100"
+                  className="w-full h-16 object-cover bg-gray-100"
                 />
-                <div className="p-3 bg-white/90 backdrop-blur-sm">
-                  <h5 className={`font-medium text-xs hover:text-blue-600 cursor-pointer line-clamp-2 ${isDarkMode ? "text-gray-800" : "text-gray-800"}`}>
+                <div className="p-2 bg-white/90 backdrop-blur-sm">
+                  <h5 className={`font-medium text-xs hover:text-blue-600 cursor-pointer line-clamp-1 ${isDarkMode ? "text-gray-800" : "text-gray-800"}`}>
                     {item.title}
                   </h5>
                 </div>
@@ -119,7 +119,7 @@ export const StackedImageCarousel = ({ content, isDarkMode = false }: StackedIma
         })}
 
         {/* Container for proper height */}
-        <div className="h-32 relative">
+        <div className="h-24 relative">
           {/* Navigation buttons */}
           <button
             onClick={(e) => {
@@ -127,10 +127,10 @@ export const StackedImageCarousel = ({ content, isDarkMode = false }: StackedIma
               e.stopPropagation();
               prevContent();
             }}
-            className="absolute left-2 top-1/2 -translate-y-1/2 z-40 bg-black/60 hover:bg-black/80 text-white rounded-full p-2 transition-all duration-200 backdrop-blur-sm transform hover:scale-110"
-            style={{ marginTop: '-12px' }} // Adjust for image height
+            className="absolute left-1 top-1/2 -translate-y-1/2 z-40 bg-black/60 hover:bg-black/80 text-white rounded-full p-1.5 transition-all duration-200 backdrop-blur-sm transform hover:scale-110"
+            style={{ marginTop: '-8px' }} // Adjust for image height
           >
-            <ChevronLeft size={16} />
+            <ChevronLeft size={14} />
           </button>
 
           <button
@@ -139,10 +139,10 @@ export const StackedImageCarousel = ({ content, isDarkMode = false }: StackedIma
               e.stopPropagation();
               nextContent();
             }}
-            className="absolute right-2 top-1/2 -translate-y-1/2 z-40 bg-black/60 hover:bg-black/80 text-white rounded-full p-2 transition-all duration-200 backdrop-blur-sm transform hover:scale-110"
-            style={{ marginTop: '-12px' }} // Adjust for image height
+            className="absolute right-1 top-1/2 -translate-y-1/2 z-40 bg-black/60 hover:bg-black/80 text-white rounded-full p-1.5 transition-all duration-200 backdrop-blur-sm transform hover:scale-110"
+            style={{ marginTop: '-8px' }} // Adjust for image height
           >
-            <ChevronRight size={16} />
+            <ChevronRight size={14} />
           </button>
         </div>
       </div>

@@ -835,10 +835,17 @@ export default function Index() {
 
     // Fix malformed HTML tags
     processedText = processedText.replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+    processedText = processedText.replace(/&amp;/g, "&");
+    processedText = processedText.replace(/&quot;/g, '"');
+    processedText = processedText.replace(/&#39;/g, "'");
 
     // Fix malformed list items like <li><li> to proper <li>
     processedText = processedText.replace(/<li><li>/g, "<li>");
     processedText = processedText.replace(/<\/li><\/li>/g, "</li>");
+
+    // Fix nested HTML tags
+    processedText = processedText.replace(/<p><p>/g, "<p>");
+    processedText = processedText.replace(/<\/p><\/p>/g, "</p>");
 
     // Handle HTML lists first
     let formattedContent: JSX.Element[] = [];

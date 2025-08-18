@@ -249,6 +249,20 @@
     perspective: 1000px;
   }
 
+  /* Better text wrapping */
+  .overflow-wrap-anywhere {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    hyphens: auto;
+  }
+
+  /* Ensure chat content doesn't overflow */
+  .chat-content {
+    max-width: 100%;
+    overflow-x: hidden;
+    word-wrap: break-word;
+  }
+
   /* Stylish Scrollbar */
   * {
     scrollbar-width: thin;

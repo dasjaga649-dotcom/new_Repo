@@ -128,7 +128,7 @@ export const StackedImageCarousel = ({ content, isDarkMode = false }: StackedIma
               prevContent();
             }}
             className="absolute left-1 top-1/2 -translate-y-1/2 z-40 bg-black/60 hover:bg-black/80 text-white rounded-full p-1.5 transition-all duration-200 backdrop-blur-sm transform hover:scale-110"
-            style={{ marginTop: '-8px' }} // Adjust for image height
+            style={{ marginTop: '-10px' }} // Adjust for image height
           >
             <ChevronLeft size={14} />
           </button>
@@ -140,7 +140,7 @@ export const StackedImageCarousel = ({ content, isDarkMode = false }: StackedIma
               nextContent();
             }}
             className="absolute right-1 top-1/2 -translate-y-1/2 z-40 bg-black/60 hover:bg-black/80 text-white rounded-full p-1.5 transition-all duration-200 backdrop-blur-sm transform hover:scale-110"
-            style={{ marginTop: '-8px' }} // Adjust for image height
+            style={{ marginTop: '-10px' }} // Adjust for image height
           >
             <ChevronRight size={14} />
           </button>

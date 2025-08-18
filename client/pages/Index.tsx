@@ -913,10 +913,10 @@ export default function Index() {
           currentList.push(
             <li
               key={`item-${index}`}
-              className={`flex items-start ${darkMode ? "text-gray-100" : "text-gray-700"}`}
+              className={`flex items-start ${darkMode ? "text-gray-100" : "text-gray-700"} break-words`}
             >
               <span className="text-blue-600 mr-2 mt-1 flex-shrink-0">•</span>
-              <span>{processedLine}</span>
+              <span className="break-words overflow-wrap-anywhere">{processedLine}</span>
             </li>,
           );
         } else if (!isInList && part.trim()) {

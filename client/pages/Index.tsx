@@ -1052,12 +1052,12 @@ export default function Index() {
     };
 
     return (
-      <div className="mt-4 relative">
+      <div className="mt-4 relative max-w-2xl">
         <div className="relative overflow-hidden rounded-lg border border-gray-200 shadow-sm">
           <img
             src={images[currentIndex]}
             alt={`Response image ${currentIndex + 1}`}
-            className="w-full h-auto max-h-[500px] object-contain transition-all duration-300"
+            className="w-full h-auto max-h-[400px] object-contain transition-all duration-300"
             style={{ aspectRatio: 'auto' }}
           />
 

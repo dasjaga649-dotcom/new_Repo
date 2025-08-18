@@ -27,7 +27,7 @@ export const StackedImageCarousel = ({ content, isDarkMode = false }: StackedIma
 
   if (content.length === 1) {
     return (
-      <div className="mt-4">
+      <div className="mt-4 max-w-xs">
         <a
           href={content[0].url}
           target="_blank"
@@ -37,10 +37,10 @@ export const StackedImageCarousel = ({ content, isDarkMode = false }: StackedIma
           <img
             src={content[0].image || "https://hutechsolutions.com/wp-content/uploads/2024/08/hutech-logo-1.svg"}
             alt={content[0].title}
-            className="w-full h-20 object-cover bg-gray-100"
+            className="w-full h-24 object-cover bg-gray-100"
           />
-          <div className="p-3 bg-transparent">
-            <h5 className={`font-medium text-xs hover:text-blue-600 cursor-pointer ${isDarkMode ? "text-white" : "text-gray-800"}`}>
+          <div className="p-2 bg-transparent">
+            <h5 className={`font-medium text-xs hover:text-blue-600 cursor-pointer line-clamp-2 ${isDarkMode ? "text-white" : "text-gray-800"}`}>
               {content[0].title}
             </h5>
           </div>
@@ -50,7 +50,7 @@ export const StackedImageCarousel = ({ content, isDarkMode = false }: StackedIma
   }
 
   return (
-    <div className="mt-4 relative">
+    <div className="mt-4 relative max-w-xs">
       {/* Main content area with stacked effect */}
       <div className="relative perspective-1000">
         {/* Background images (stacked, smaller, faded) */}
@@ -106,7 +106,7 @@ export const StackedImageCarousel = ({ content, isDarkMode = false }: StackedIma
                 <img
                   src={item.image || "https://hutechsolutions.com/wp-content/uploads/2024/08/hutech-logo-1.svg"}
                   alt={item.title}
-                  className="w-full h-16 object-cover bg-gray-100"
+                  className="w-full h-20 object-cover bg-gray-100"
                 />
                 <div className="p-2 bg-white/90 backdrop-blur-sm">
                   <h5 className={`font-medium text-xs hover:text-blue-600 cursor-pointer line-clamp-1 ${isDarkMode ? "text-gray-800" : "text-gray-800"}`}>
@@ -119,7 +119,7 @@ export const StackedImageCarousel = ({ content, isDarkMode = false }: StackedIma
         })}
 
         {/* Container for proper height */}
-        <div className="h-24 relative">
+        <div className="h-28 relative">
           {/* Navigation buttons */}
           <button
             onClick={(e) => {

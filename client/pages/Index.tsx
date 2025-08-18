@@ -942,7 +942,7 @@ export default function Index() {
             formattedContent.push(
               <div
                 key={`text-${index}-${lineIndex}`}
-                className={`mb-2 ${darkMode ? "text-gray-100" : "text-gray-700"}`}
+                className={`mb-2 ${darkMode ? "text-gray-100" : "text-gray-700"} break-words overflow-wrap-anywhere`}
               >
                 {processedLine}
               </div>,
